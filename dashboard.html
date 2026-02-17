@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+    <h2>☁ My Cloud</h2>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<div class="uploadBox">
+    <input type="file" id="fileInput">
+    <button onclick="upload()">Upload File</button>
+</div>
+
+<div id="files" class="fileGrid"></div>
+
+<script>
+let user = localStorage.getItem("currentUser");
+
+if(!user){
+    window.location.href = "index.html";
+}
+
+function upload(){
+    let file = fileInput.files[0];
+    if(!file) return;
+
+    let reader = new FileReader();
+    reader.onload = function(e){
+        let data = JSON.parse(localStorage.getItem(user+"_files") || "[]");
+        data.push({name:file.name, content:e.target.result});
+        localStorage.setItem(user+"_files", JSON.stringify(data));
+        showFiles();
+    }
+    reader.readAsDataURL(file);
+}
+
+function showFiles(){
+    let container = document.getElementById("files");
+    container.innerHTML = "";
+
+    let data = JSON.parse(localStorage.getItem(user+"_files") || "[]");
+
+    data.forEach((file, index)=>{
+        container.innerHTML += `
+            <div class="fileCard">
+                <p>${file.name}</p>
+                <a href="${file.content}" download="${file.name}">Download</a>
+                <button onclick="deleteFile(${index})">Delete</button>
+            </div>
+        `;
+    });
+}
+
+function deleteFile(i){
+    let data = JSON.parse(localStorage.getItem(user+"_files"));
+    data.splice(i,1);
+    localStorage.setItem(user+"_files", JSON.stringify(data));
+    showFiles();
+}
+
+function logout(){
+    localStorage.removeItem("currentUser");
+    window.location.href="index.html";
+}
+
+showFiles();
+</script>
+
+</body>
+</html>
