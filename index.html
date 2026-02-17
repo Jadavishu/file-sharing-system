@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CloudShare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="center">
+
+<div class="card">
+    <h2>☁ CloudShare</h2>
+
+    <div id="signup">
+        <input type="text" id="su_user" placeholder="Username">
+        <input type="password" id="su_pass" placeholder="Password">
+        <button onclick="signup()">Sign Up</button>
+        <p onclick="toggle()">Already have account? Login</p>
+    </div>
+
+    <div id="login" style="display:none;">
+        <input type="text" id="li_user" placeholder="Username">
+        <input type="password" id="li_pass" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p onclick="toggle()">Create new account</p>
+    </div>
+</div>
+
+<script>
+function toggle(){
+    document.getElementById("signup").style.display =
+    document.getElementById("signup").style.display === "none" ? "block" : "none";
+
+    document.getElementById("login").style.display =
+    document.getElementById("login").style.display === "none" ? "block" : "none";
+}
+
+function signup(){
+    let u = su_user.value;
+    let p = su_pass.value;
+
+    if(u && p){
+        localStorage.setItem("user_"+u, p);
+        alert("Account Created!");
+        toggle();
+    }
+}
+
+function login(){
+    let u = li_user.value;
+    let p = li_pass.value;
+
+    if(localStorage.getItem("user_"+u) === p){
+        localStorage.setItem("currentUser", u);
+        window.location.href = "dashboard.html";
+    } else {
+        alert("Wrong Username or Password");
+    }
+}
+</script>
+
+</body>
+</html>
